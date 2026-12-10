@@ -34,7 +34,7 @@ spec:
     spec:
       containers:
         - name: alerts
-          image: ghcr.io/fff5353/alerts:initial
+          image: ghcr.io/fff5353/alerts:fe695efabc97bbc868b62604a516db7de36d3027
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8107
