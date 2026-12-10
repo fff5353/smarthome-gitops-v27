@@ -1,0 +1,73 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alerts
+  namespace: gitops27
+  labels:
+    app: alerts
+    org.bstu.course: "RSIOT"
+    org.bstu.student.id: "230262"
+    org.bstu.variant: "27"
+    org.bstu.student.slug: "230262-v27"
+    org.bstu.owner: "fff5353"
+  annotations:
+    org.bstu.student.slug: "230262-v27"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: alerts
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: alerts
+        org.bstu.course: "RSIOT"
+        org.bstu.student.id: "230262"
+        org.bstu.variant: "27"
+        org.bstu.student.slug: "230262-v27"
+        org.bstu.owner: "fff5353"
+    spec:
+      containers:
+        - name: alerts
+          image: ghcr.io/fff5353/alerts:initial
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8107
+              name: http
+          env:
+            - name: PORT
+              value: "8107"
+            - name: APP_NAME
+              value: "alerts"
+            - name: APP_VERSION
+              value: "0.1.0"
+            - name: APP_NAMESPACE
+              value: "gitops27"
+            - name: STU_ID
+              value: "230262"
+            - name: STU_SLUG
+              value: "230262-v27"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8107
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8107
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
